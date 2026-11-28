@@ -860,7 +860,9 @@ function deflateOptimal(data) {
   const n = data.length;
   // Deep chain pays most on small streams (palette/grey: +700-1,150 bytes each over
   // chain 256) and little on large ones (~250 bytes each); large streams are also the
-  // slow ones, so cap the chain there to stay inside the wall.
+  // slow ones, so cap the chain there to stay inside the wall. (Chain 128 was tried
+  // on large streams: it saved ~8 s on the slowest set but cost ~6.5 KB on one rich
+  // image alone — too steep — so large streams stay at 256.)
   MAX_CHAIN = n <= 1048576 ? 512 : 256;
   const bounds = [0];
   for (let p = OPT_BLOCK; p < n; p += OPT_BLOCK) bounds.push(p);
